@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "X-Shield – X の広告・詐欺対策"
+  },
+  "extensionDescription": {
+    "message": "X の広告を折りたたみ、不審なリンクやなりすまし、繰り返し投稿される宣伝に注意を促します。検出はすべて端末上で行います。"
+  },
+  "extensionTitle": {
+    "message": "X-Shield"
+  }
+}

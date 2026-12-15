@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+  <title>X-Shield · 图标预览</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f5f7;
+      --ink: #171a21;
+      --muted: #616974;
+      --line: #dce0e6;
+      --accent: #007656;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 14px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main { max-width: 1104px; margin: auto; padding: 0 32px 26px; }
+    h1, h2, p { margin: 0; }
+    header, .controls, .toolbar, .identity, .credit, .toggle, .name, .note {
+      display: flex;
+      align-items: center;
+    }
+    header, .controls { justify-content: space-between; gap: 12px; }
+    header { padding: clamp(18px, 3.5vh, 40px) 0 21px; }
+    h1 { display: flex; align-items: center; font-size: 18px; font-weight: 550; }
+    h1 strong { font: 750 30px/1.1 system-ui, sans-serif; letter-spacing: -.055em; }
+    h1::before { content: ""; order: 1; width: 1px; height: 22px; background: #c2c8cf; margin: 0 16px; transform: skew(-15deg); }
+    h1 span { order: 2; }
+    .note { color: var(--muted); font-size: 13px; gap: 7px; }
+    svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+    img { display: block; object-fit: contain; }
+    .choices, .pair { display: grid; gap: 14px; }
+    .choices { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    label { cursor: pointer; }
+    .option { position: relative; }
+    .option input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+    .tile, .sample {
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      box-shadow: 0 2px 3px #1e304006;
+    }
+    .tile { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 14px; padding: 18px 8px 15px; }
+    .tile img { width: min(74%, clamp(108px, 15vh, 144px)); aspect-ratio: 1; }
+    .name { gap: 9px; font-weight: 580; }
+    .name b, .sizes, .theme { font: 12px/1.4 ui-monospace, "SFMono-Regular", Consolas, monospace; }
+    .name b { color: var(--muted); font-weight: bold; }
+    .tile::after {
+      content: "";
+      position: absolute;
+      top: 13px;
+      right: 13px;
+      width: 15px;
+      height: 15px;
+      border: 1.5px solid #c8cdd5;
+      border-radius: 50%;
+    }
+    .option:hover .tile { border-color: #949daa; }
+    .option input:checked + .tile { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent); }
+    .option input:checked + .tile b { color: inherit; }
+    .option input:checked + .tile::after { border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 3px white; }
+    .option input:focus-visible + .tile, .toggle input:focus-visible { outline: 3px solid #70a3ff; outline-offset: 3px; }
+    .controls { padding: 23px 1px 13px; }
+    .details { display: flex; align-items: baseline; gap: 15px; }
+    h2 { font-size: 17px; font-weight: 650; }
+    .sizes { color: var(--muted); }
+    .toggle { gap: 8px; font-size: 13px; font-weight: 520; }
+    .toggle input {
+      appearance: none;
+      border-radius: 14px;
+      background: #87909d;
+      width: 34px;
+      margin: 0;
+      padding: 3px;
+      cursor: pointer;
+    }
+    .toggle input::before {
+      content: "";
+      display: block;
+      width: 14px;
+      height: 14px;
+      border-radius: 100%;
+      box-shadow: 0 1px 3px #0002;
+      background: white;
+    }
+    .toggle input:checked { background: var(--accent); }
+    .toggle input:checked::before { transform: translateX(14px); }
+    .pair { grid-template-columns: 1fr 1fr; }
+    .sample {
+      --bar: #edf0f4;
+      --url: #fff;
+      --icons: #565e6a;
+      --rule: #e2e5ea;
+      overflow: hidden;
+    }
+    .dark {
+      color: #fafbfc;
+      background: #181b21;
+      border-color: #23262b;
+      --bar: #32353b;
+      --url: #22252a;
+      --icons: #c8ccd4;
+      --rule: #363a43;
+    }
+    .toolbar { gap: 16px; padding: 10px 17px; background: var(--bar); color: var(--icons); }
+    .url { display: flex; flex: 1; align-items: center; padding: 5px 12px; background: var(--url); border-radius: 20px; gap: 9px; font-size: 12px; }
+    .url svg { height: 14px; width: 14px; }
+    .url svg:last-child { margin-left: auto; }
+    .hero { position: relative; padding: 20px; }
+    .hero img { margin: auto; width: min(74%, clamp(142px, 20vh, 210px)); aspect-ratio: 1; }
+    .theme { position: absolute; left: 18px; top: 14px; color: var(--icons); }
+    .identity { border-top: 1px solid var(--rule); padding: 14px 20px; gap: 11px; }
+    .wordmark { font-size: 18px; font-weight: 680; letter-spacing: -.035em; }
+    .by { font-size: 12px; color: var(--icons); margin-left: auto; }
+    .credit { justify-content: center; gap: 23px; margin: 24px auto 0; }
+    .credit img { border-radius: 14px; width: 112px; height: 112px; background: black; }
+    .credit p { font-size: 13px; color: var(--muted); margin-bottom: 3px; }
+    .credit strong { font-size: 22px; letter-spacing: -.04em; }
+    main:has(#signature:not(:checked)) :is(.by, .credit) { display: none; }
+    @media (max-width: 800px) {
+      main { padding-inline: 18px; }
+      .choices, .pair { gap: 10px; }
+      .tile::after { top: 9px; right: 9px; width: 12px; height: 12px; }
+      .tile img { width: min(68%, 110px); }
+      .hero { padding-top: 36px; }
+      .toolbar { gap: 11px; padding-inline: 12px; }
+      .identity { padding-inline: 14px; }
+    }
+    @media (max-width: 640px) {
+      main { padding: 0 14px 22px; }
+      header { padding: 20px 0 14px; align-items: start; flex-direction: column; gap: 7px; }
+      h1 strong { font-size: 26px; }
+      h1 { font-size: 16px; }
+      .note { font-size: 12px; }
+      .choices { grid-template-columns: 1fr 1fr; }
+      .tile { padding-block: 13px 10px; gap: 8px; }
+      .tile img { width: min(60%, 100px); }
+      .tile, .sample { border-radius: 12px; }
+      .controls { padding: 17px 0 10px; align-items: baseline; }
+      .details { display: grid; gap: 4px; }
+      h2 { font-size: 15px; }
+      .sizes { font-size: 11px; }
+      .pair { grid-template-columns: 1fr; }
+      .hero { padding: 12px; }
+      .hero img { width: min(53%, 148px); }
+      .theme { top: 10px; left: 13px; }
+      .identity { padding-block: 10px; }
+      .credit { margin-top: 18px; gap: 16px; }
+      .credit img { width: 100px; height: 100px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><strong>X-Shield</strong><span>图标预览</span></h1>
+      <p class="note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+        仅供比较，不会修改扩展
+      </p>
+    </header>
+
+    <div class="choices" role="radiogroup" aria-label="选择图标方案">
+      <label class="option">
+        <input type="radio" name="logo" value="a">
+        <span class="tile"><img src="a.png" alt=""><span class="name"><b>A</b> 蜜橙盾</span></span>
+      </label>
+      <label class="option">
+        <input type="radio" name="logo" value="b" checked>
+        <span class="tile"><img src="../../images/logo/source.png" alt=""><span class="name"><b>B</b> 侧脸柴犬</span></span>
+      </label>
+      <label class="option">
+        <input type="radio" name="logo" value="c">
+        <span class="tile"><img src="c.png" alt=""><span class="name"><b>C</b> 翡翠绿几何盾</span></span>
+      </label>
+      <label class="option">
+        <input type="radio" name="logo" value="d">
+        <span class="tile"><img src="d.png" alt=""><span class="name"><b>D</b> 朱红折带</span></span>
+      </label>
+    </div>
+
+    <div class="controls">
+      <div class="details">
+        <h2 id="current" aria-live="polite">B 侧脸柴犬</h2>
+        <span class="sizes">工具栏 16 px · 弹窗 32 px</span>
+      </div>
+      <label class="toggle">
+        <input id="signature" type="checkbox" role="switch" checked>
+        团队署名
+      </label>
+    </div>
+
+    <template id="preview">
+      <div class="toolbar" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 6m1-12v6h-6"/></svg>
+        <span class="url">
+          <svg viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>
+          x.com
+          <svg viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 1-5 5 1 7-6-3.5-6 3.5 1-7-5-5 7-1Z"/></svg>
+        </span>
+        <img width="16" height="16" alt="">
+        <svg viewBox="0 0 24 24"><path d="M4 5h5a2.5 2.5 0 1 1 5 0h5v5a2.5 2.5 0 1 1 0 5v5h-5a2.5 2.5 0 1 0-5 0H4v-5a2.5 2.5 0 1 0 0-5Z"/></svg>
+        <svg viewBox="0 0 24 24" stroke-width="3.5"><path d="M12 5v.1M12 12v.1M12 19v.1"/></svg>
+      </div>
+      <div class="hero"><span class="theme"></span><img alt=""></div>
+      <div class="identity">
+        <img width="32" height="32" alt="">
+        <span class="wordmark">X-Shield</span>
+        <span class="by">by 404CTO</span>
+      </div>
+    </template>
+    <div class="pair">
+      <section class="sample" aria-label="浅色背景"></section>
+      <section class="sample dark" aria-label="深色背景"></section>
+    </div>
+    <aside class="credit" aria-label="关于页署名预览">
+      <img src="../../images/404cto.png" alt="404CTO 柴犬标志">
+      <div><p>创作团队</p><strong>404CTO</strong></div>
+    </aside>
+  </main>
+  <script>
+    const template = document.querySelector('#preview')
+    for (const sample of document.querySelectorAll('.sample')) {
+      sample.append(template.content.cloneNode(true))
+      sample.querySelector('.theme').textContent = sample.getAttribute('aria-label')
+    }
+    function showSelection() {
+      const option = document.querySelector('.option input:checked').closest('label')
+      const name = option.querySelector('.name').textContent
+      document.querySelector('#current').textContent = name
+      for (const image of document.querySelectorAll('.pair img')) {
+        image.src = option.querySelector('img').src
+        if (image.closest('.hero')) image.alt = name + ' 大图'
+      }
+    }
+    document.querySelector('.choices').addEventListener('change', showSelection)
+    showSelection()
+  </script>
+</body>
+</html>

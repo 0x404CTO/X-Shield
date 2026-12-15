@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>X-Shield</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="../core/language.js"></script>
+  <script defer src="../core/settings.js"></script>
+  <script defer src="labels.js"></script>
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <img src="../images/logo/64.png" width="32" height="32" alt="">
+    <h1>X-Shield</h1>
+    <label class="power">
+      <span id="status"></span>
+      <input type="checkbox" role="switch" id="enabled" disabled>
+    </label>
+  </header>
+  <main inert>
+    <div class="mode-heading">
+      <h2 id="mode-title" data-t="mode"></h2>
+      <label class="language">
+        <svg width="15" height="15" aria-hidden="true" viewBox="0 0 20 20" fill="none"
+             stroke="currentColor" stroke-width="1.5">
+          <circle cx="10" cy="10" r="8"/>
+          <ellipse cx="10" cy="10" rx="3.5" ry="8"/>
+          <path d="M2 10h16"/>
+        </svg>
+        <select id="language"></select>
+      </label>
+    </div>
+    <div class="segments" role="radiogroup" aria-labelledby="mode-title" aria-describedby="explanation">
+      <label><input type="radio" name="mode" value="relaxed"><span data-t="relaxed"></span></label>
+      <label><input type="radio" name="mode" value="balanced"><span data-t="balanced"></span></label>
+      <label><input type="radio" name="mode" value="strict"><span data-t="strict"></span></label>
+    </div>
+    <p id="explanation"></p>
+    <h2 data-t="filters"></h2>
+    <div id="filters"></div>
+    <h2 data-t="display"></h2>
+    <div id="display"></div>
+  </main>
+  <div role="alert" id="feedback" data-t="failed" hidden></div>
+  <footer class="team-banner">
+    <div class="wordmark" lang="en">by <strong>404<span>CTO</span></strong></div>
+    <img src="../images/404cto.png" width="80" height="80" alt="">
+  </footer>
+</body>
+</html>

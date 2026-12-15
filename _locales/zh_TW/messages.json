@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "X-Shield · X 盾，廣告過濾與防詐騙"
+  },
+  "extensionDescription": {
+    "message": "在 X 上收合廣告，查看可疑連結、冒用身分的帳號和重複宣傳的提醒。所有偵測都在本機完成。"
+  },
+  "extensionTitle": {
+    "message": "X-Shield · X 盾"
+  }
+}

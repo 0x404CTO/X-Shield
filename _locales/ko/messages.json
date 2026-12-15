@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "X-Shield – X 광고 및 사기 차단"
+  },
+  "extensionDescription": {
+    "message": "X에서 광고를 접고 의심스러운 링크, 사칭 계정, 반복 홍보를 알려 줍니다. 모든 검사는 기기에서 진행됩니다."
+  },
+  "extensionTitle": {
+    "message": "X-Shield"
+  }
+}

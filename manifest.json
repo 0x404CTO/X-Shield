@@ -1,22 +1,54 @@
 {
   "manifest_version": 3,
-  "name": "X-Shield - X盾/推盾/X广告屏蔽/推特广告屏蔽/Twitter广告屏蔽",
-  "version": "1.03",
-  "description": "Block X's ads, intercept phishing and fraud information in X.屏蔽X的广告、拦截X中的钓鱼信息和诈骗信息。",
+  "name": "__MSG_extensionName__",
+  "version": "2.3.1",
+  "description": "__MSG_extensionDescription__",
+  "default_locale": "en",
   "icons": {
-    "16": "images/verifymax/16.png",
-    "48": "images/verifymax/48.png",
-    "64": "images/verifymax/64.png",
-    "128": "images/verifymax/128.png"
+    "16": "images/logo/16.png",
+    "32": "images/logo/32.png",
+    "48": "images/logo/48.png",
+    "64": "images/logo/64.png",
+    "128": "images/logo/128.png"
   },
-  "host_permissions": [
-    "https://x.com/*",
-    "https://twitter.com/*"
-  ],
+  "action": {
+    "default_icon": {
+      "16": "images/logo/16.png",
+      "20": "images/logo/20.png",
+      "24": "images/logo/24.png",
+      "32": "images/logo/32.png",
+      "40": "images/logo/40.png",
+      "48": "images/logo/48.png"
+    },
+    "default_title": "__MSG_extensionTitle__",
+    "default_popup": "popup/popup.html"
+  },
+  "permissions": ["storage"],
   "content_scripts": [
     {
       "matches": ["https://x.com/*", "https://twitter.com/*"],
-      "js": ["content.js"]
+      "run_at": "document_start",
+      "world": "MAIN",
+      "js": ["core/placements.js"]
+    },
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "run_at": "document_start",
+      "js": [
+        "core/language.js", "core/settings.js", "data/catalog.js", "core/dom.js",
+        "detectors/ads.js", "detectors/ad-menu.js", "detectors/behavior.js", "detectors/risk.js",
+        "ui/notice.js", "ui/receipts.js", "content.js"
+      ],
+      "css": ["ui/content.css"]
     }
-  ]
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["images/verify/32.png", "images/dangerous/32.png"],
+      "matches": ["https://x.com/*", "https://twitter.com/*"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; img-src 'self'; style-src 'self'"
+  }
 }

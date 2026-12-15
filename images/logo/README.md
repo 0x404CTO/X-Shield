@@ -1,0 +1,9 @@
+# X-Shield 品牌图标
+
+正式图标为侧脸回望的柴犬，额头保留 X 标志。[透明 PNG 原图](source.png) 为 1254 × 1254 像素，由内置图像生成工具 image_gen 参考 [404CTO 柴犬](../404cto.png) 和[早期正面设计](../../design/logo-options/b.png)生成。
+
+数字命名的 PNG 从同一原图等比例导出，供扩展管理页、浏览器工具栏和设置面板使用。原作者绿盾由扩展在页面中绘制，项目蓝盾使用独立图标。团队横幅和项目 README 使用用户提供的 [404CTO 原图](../404cto.png)。
+
+## 生成提示词
+
+Create ONE polished X-Shield browser extension app icon, isolated on true transparency. Image 1 is the pose and mascot reference: the orange 404CTO Shiba Inu glancing back. Image 2 is a style and branding reference ONLY: bold clean chunky charcoal outline, bright tangerine and warm cream flat vector fills, small black X on forehead. COMPLETELY CHANGE THE VIEW from image 2. Draw just the Shiba Inu HEAD in the iconic classic Doge side-eye pose: distinctly turned about 55 degrees toward SCREEN LEFT, muzzle protrudes out to the LEFT edge in clear silhouette, the black nose near the far left of the face, with the big rounded cheek and back of the head on the right. The dog is looking sideways BACK toward the viewer with the unmistakable skeptical amused side glance of the original Doge, a slightly upturned closed mouth, small slightly raised brows, both pointed ears at different sizes and the far eye smaller in perspective. Calm, knowing, slightly suspicious, not angry. True canine proportions. Retain a compact bold black X marking on the golden forehead between the ears, following the angle of the head, offset in perspective. A strong, appealing, instantly legible asymmetrical silhouette at 16 pixels, minimal flat shapes, no tiny fur strands. Single compact head, NO body, no collar, no laptop, no coin, no other letters, numbers, or words. No surrounding frame, background shape, shield, shadows, sticker outline, gradients, 3D or texture. Square transparent PNG, centered, entire head including ears visible, fill 92% with a small even clear margin. Absolutely no straight-on symmetric front view.
