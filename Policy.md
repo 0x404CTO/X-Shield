@@ -1,6 +1,6 @@
 # X-Shield 隐私政策
 
-更新日期为 2026 年 12 月 15 日，适用于 2.3.1 版。
+更新日期为 2026 年 12 月 15 日，适用于 2.3.1 和 2.3.2 版。
 
 ## 页面处理
 
@@ -31,7 +31,7 @@ X-Shield 仅在浏览器内检查 `https://x.com/*` 和 `https://twitter.com/*` 
 
 ## X-Shield privacy policy in English
 
-Updated December 15, 2026 for version 2.3.1.
+Updated December 15, 2026 for versions 2.3.1 and 2.3.2.
 
 X-Shield runs only on https://x.com/ and https://twitter.com/. It processes post text, author names and account identifiers, avatar URLs, link attributes, ad markers and thread structure on your device to identify author replies, show project badges, flag suspicious content and collapse ads.
 

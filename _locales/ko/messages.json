@@ -1,9 +1,9 @@
 {
   "extensionName": {
-    "message": "X-Shield – X 광고 및 사기 차단"
+    "message": "X-Shield – X(구 Twitter) 광고 차단 및 사기 예방"
   },
   "extensionDescription": {
-    "message": "X에서 광고를 접고 의심스러운 링크, 사칭 계정, 반복 홍보를 알려 줍니다. 모든 검사는 기기에서 진행됩니다."
+    "message": "X(구 트위터)의 광고를 자동으로 접고 사칭 계정이나 피싱 링크가 의심되면 알려 줘요. 초록색 방패로 원글 작성자의 답글도 한눈에 찾을 수 있어요."
   },
   "extensionTitle": {
     "message": "X-Shield"

@@ -1,9 +1,9 @@
 {
   "extensionName": {
-    "message": "X-Shield · X 盾，广告过滤与反诈骗"
+    "message": "X-Shield · X 盾 – 推特（Twitter）广告屏蔽与防诈骗"
   },
   "extensionDescription": {
-    "message": "在 X 上折叠广告，查看可疑链接、仿冒账号和重复推广的提醒。所有检测都在本机完成。"
+    "message": "自动屏蔽推特广告，识别仿冒账号和钓鱼链接。刷 X（原 Twitter）时，看绿盾就能一眼找到原作者的回复。"
   },
   "extensionTitle": {
     "message": "X-Shield · X 盾"

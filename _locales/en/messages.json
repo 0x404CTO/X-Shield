@@ -1,9 +1,9 @@
 {
   "extensionName": {
-    "message": "X-Shield – Ad and scam filter for X"
+    "message": "X-Shield – Ad Blocker & Scam Alerts for X (Twitter)"
   },
   "extensionDescription": {
-    "message": "Collapse ads on X and see warnings about suspicious links, lookalike accounts and repeated promotions. Checks run on your device."
+    "message": "Hide ads on X (formerly Twitter), spot replies from the original author and get alerts about impersonators and phishing links."
   },
   "extensionTitle": {
     "message": "X-Shield"

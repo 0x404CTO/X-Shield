@@ -1,9 +1,9 @@
 {
   "extensionName": {
-    "message": "X-Shield · X 盾，廣告過濾與防詐騙"
+    "message": "X-Shield · X 盾 – 推特（Twitter）廣告封鎖與防詐騙"
   },
   "extensionDescription": {
-    "message": "在 X 上收合廣告，查看可疑連結、冒用身分的帳號和重複宣傳的提醒。所有偵測都在本機完成。"
+    "message": "自動隱藏推特廣告，辨識冒名帳號和釣魚連結。滑 X（原 Twitter）時，看綠色盾牌就能一眼找到原作者的回覆。"
   },
   "extensionTitle": {
     "message": "X-Shield · X 盾"
